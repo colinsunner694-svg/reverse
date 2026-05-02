@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remote Command</title>
+</head>
+<body>
+    <h2>Command Runner</h2>
+
+    <input id="cmd" placeholder="Enter command">
+    <button onclick="sendCommand()">Run</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        async function sendCommand() {
+            let command = document.getElementById("cmd").value;
+
+            let res = await fetch("/run", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({command})
+            });
+
+            let data = await res.json();
+            document.getElementById("output").textContent = data.output;
+        }
+    </script>
+</body>
+</html>
